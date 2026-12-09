@@ -58,15 +58,16 @@ function stripBasePath(pathname: string, basePath: string): string | null {
 
 function oauthCallback(config: ResolvedHandlerConfig): HandlerLogic {
   return async (ctx) => {
-    const userId = ctx.url.searchParams.get("userId");
+    // Servers older than the tokenId parameter only send userId, which tokenId also accepts.
+    const tokenId = ctx.url.searchParams.get("tokenId") ?? ctx.url.searchParams.get("userId");
     const secret = ctx.url.searchParams.get("secret");
-    if (!userId || !secret || !isValidOAuthState(ctx)) {
+    if (!tokenId || !secret || !isValidOAuthState(ctx)) {
       return redirectToOAuthFailure(config);
     }
 
     let session;
     try {
-      session = await buildAdminAccount(config).createSession({ userId, secret });
+      session = await buildAdminAccount(config).createSession({ tokenId, secret });
     } catch {
       return redirectToOAuthFailure(config);
     }
