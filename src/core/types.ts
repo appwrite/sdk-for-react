@@ -122,7 +122,6 @@ export interface AdminServer {
   databases: import("node-appwrite").Databases;
   functions: import("node-appwrite").Functions;
   graphql: import("node-appwrite").Graphql;
-  health: import("node-appwrite").Health;
   locale: import("node-appwrite").Locale;
   messaging: import("node-appwrite").Messaging;
   organization: import("node-appwrite").Organization;
@@ -134,7 +133,6 @@ export interface AdminServer {
   tablesDB: import("node-appwrite").TablesDB;
   teams: import("node-appwrite").Teams;
   tokens: import("node-appwrite").Tokens;
-  usage: import("node-appwrite").Usage;
   users: import("node-appwrite").Users;
   webhooks: import("node-appwrite").Webhooks;
 }
